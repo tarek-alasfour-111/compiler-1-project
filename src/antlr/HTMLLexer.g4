@@ -1,0 +1,18 @@
+lexer grammar HTMLLexer;
+DOCTYPE: '<!DOCTYPE' .*? '>';
+COMMENT: '<!--' .*? '-->' -> channel(HIDDEN);
+CDATA: '<![CDATA[' .*? ']]>';
+END_TAG_OPEN: '</' -> pushMode(TAG_MODE);
+TAG_OPEN: '<' -> pushMode(TAG_MODE);
+TEXT: ~[<]+;
+mode TAG_MODE;
+TAG_CLOSE: '>' -> popMode;
+TAG_SLASH_CLOSE: '/>' -> popMode;
+TAG_SLASH: '/';
+EQUALS: '=';
+COLON: ':';
+DOT: '.';
+TAG_NAME: [a-zA-Z_:] [a-zA-Z0-9_.:-]*;
+STRING: '"' (~["\\] | '\\' .)* '"' | '\'' (~['\\] | '\\' .)* '\'';
+UNQUOTED_VALUE: ~[ \t\r\n>"'=]+;
+TAG_WS: [ \t\r\n]+ -> skip;

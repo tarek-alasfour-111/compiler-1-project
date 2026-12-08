@@ -1,0 +1,12 @@
+lexer grammar ThymeleafLexer;
+FRAGMENT_EXPR: '~{'; LINK_EXPR: '@{'; VARIABLE_EXPR: '${'; SELECTION_EXPR: '*{'; MESSAGE_EXPR: '#{'; CLOSE_EXPR: '}';
+SAFE_NAV: '?.'; ELVIS: '?:';
+AND: 'and'; OR: 'or'; NOT: 'not'; EQ: '=='; NE: '!='; LE: '<='; GE: '>='; LT: '<'; GT: '>';
+PLUS: '+'; MINUS: '-'; STAR: '*'; SLASH: '/'; PERCENT: '%';
+LPAREN: '('; RPAREN: ')'; LBRACK: '['; RBRACK: ']'; DOT: '.'; COMMA: ','; COLON: ':';
+QUESTION: '?'; ASSIGN: '='; PIPE: '|'; HASH: '#'; AT: '@'; AMP: '&';
+BOOLEAN: 'true'|'false'; NULL: 'null'; NUMBER: [0-9]+ ('.' [0-9]+)?;
+STRING: '"' ('\\' . | ~["\\])* '"' | '\'' ('\\' . | ~['\\])* '\'';
+IDENTIFIER: [a-zA-Z_$] [a-zA-Z0-9_$-]*;
+WS: [ \t\r\n]+ -> skip;
+OTHER: .;
